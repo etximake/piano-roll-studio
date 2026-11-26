@@ -1,0 +1,166 @@
+{
+  "project_meta": {
+    "name": "Retro Consoles Evolution VS Battle (Shorts 9:16)",
+    "genre_preset": "versus_2col",
+    "author": "PianoRollStudio",
+    "version": "1.0.0"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "codec": "h264_nvenc",
+    "crf": 18,
+    "pixel_format": "yuv420p",
+    "output_path": "output/console_vs_shorts_1080x1920.mp4"
+  },
+  "strip": {
+    "columns": 88,
+    "coordinate_mode": "key_aligned",
+    "background_rgba": [
+      8,
+      10,
+      18,
+      0
+    ],
+    "row_spacing_px": 6,
+    "lead_in_rows": 36,
+    "lead_out_rows": 36,
+    "layout_zones": {
+      "side_a": {
+        "col_start": 4,
+        "col_end": 39,
+        "align": "center"
+      },
+      "divider": {
+        "col_start": 43,
+        "col_end": 44,
+        "align": "center"
+      },
+      "side_b": {
+        "col_start": 48,
+        "col_end": 83,
+        "align": "center"
+      }
+    },
+    "items": [
+      {
+        "id": "round_1",
+        "row_height": 24,
+        "padding_bottom": 6,
+        "layers": [
+          {
+            "zone": "side_a",
+            "type": "hd_image",
+            "source": "assets/consoles/team_a_1.png",
+            "audible": true,
+            "velocity": 100,
+            "midi_channel": 0,
+            "pixelize": {
+              "enabled": true,
+              "max_colors": 16,
+              "alpha_threshold": 128
+            }
+          },
+          {
+            "zone": "divider",
+            "type": "solid_bar",
+            "color_rgb": [
+              255,
+              60,
+              90
+            ],
+            "audible": false,
+            "velocity": 0,
+            "midi_channel": 2
+          },
+          {
+            "zone": "side_b",
+            "type": "hd_image",
+            "source": "assets/consoles/team_b_1.png",
+            "audible": true,
+            "velocity": 100,
+            "midi_channel": 1,
+            "pixelize": {
+              "enabled": true,
+              "max_colors": 16,
+              "alpha_threshold": 128
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "end_hold_sec": 1.5,
+    "segments": [
+      {
+        "label": "Showcase Forward",
+        "start_sec": 0.0,
+        "end_sec": 35.0,
+        "strip_pos_start": 0.0,
+        "strip_pos_end": 1.0,
+        "easing": "linear"
+      },
+      {
+        "label": "Hyper Rewind",
+        "start_sec": 35.0,
+        "end_sec": 45.0,
+        "strip_pos_start": 1.0,
+        "strip_pos_end": 0.0,
+        "easing": "ease_in_quad"
+      },
+      {
+        "label": "Final Sprint",
+        "start_sec": 45.0,
+        "end_sec": 52.0,
+        "strip_pos_start": 0.0,
+        "strip_pos_end": 1.0,
+        "easing": "exponential"
+      }
+    ]
+  },
+  "audio": {
+    "mode": "scale_quantized_midi",
+    "soundfont_path": "soundfonts/chiptune_8bit.sf2",
+    "external_midi_path": null,
+    "sample_rate": 48000,
+    "polyphony_limit": 96,
+    "min_note_duration_ms": 20.0,
+    "max_note_density_per_sec": 1800,
+    "scale_quantizer": {
+      "root_note": "A",
+      "scale_type": "pentatonic_minor"
+    },
+    "post_fx": {
+      "enable_compressor": true,
+      "enable_limiter": true,
+      "target_lufs": -14.0
+    }
+  },
+  "renderer": {
+    "camera": {
+      "mode": "perspective_3d",
+      "fov_deg": 52.0,
+      "pitch_deg": 58.0,
+      "visible_rows_ahead": 180.0
+    },
+    "keyboard": {
+      "height_ratio": 0.075,
+      "color_match_mode": "exact_pixel_rgb",
+      "require_audible_for_highlight": true
+    },
+    "effects": {
+      "texture_filter": "nearest",
+      "fog_enabled": true,
+      "fog_start": 0.5,
+      "fog_end": 1.0,
+      "fog_color_rgb": [
+        8,
+        10,
+        18
+      ],
+      "bloom_intensity": 0.25
+    }
+  }
+}

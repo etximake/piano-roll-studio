@@ -1,0 +1,293 @@
+{
+  "project_meta": {
+    "name": "Money Rollercoaster $0 to $1,000,000",
+    "genre_preset": "progression_3col",
+    "author": "PianoRollStudio",
+    "version": "1.0.0"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "codec": "libx264",
+    "crf": 18,
+    "pixel_format": "yuv420p",
+    "output_path": "output/money_rollercoaster_1080p60.mp4"
+  },
+  "strip": {
+    "columns": 88,
+    "coordinate_mode": "key_aligned",
+    "background_rgba": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "row_spacing_px": 4,
+    "lead_in_rows": 48,
+    "lead_out_rows": 48,
+    "layout_zones": {
+      "left_icon": {
+        "col_start": 4,
+        "col_end": 23,
+        "align": "center"
+      },
+      "center_label": {
+        "col_start": 26,
+        "col_end": 61,
+        "align": "center"
+      },
+      "right_face": {
+        "col_start": 64,
+        "col_end": 83,
+        "align": "center"
+      }
+    },
+    "items": [
+      {
+        "id": "tier_0_dollar_0",
+        "row_height": 14,
+        "padding_bottom": 4,
+        "layers": [
+          {
+            "zone": "left_icon",
+            "type": "sprite",
+            "source": "assets/money/coin.png",
+            "audible": true,
+            "velocity": 95,
+            "midi_channel": 0
+          },
+          {
+            "zone": "center_label",
+            "type": "pixel_text",
+            "source": "$0",
+            "color_rgb": [
+              255,
+              255,
+              255
+            ],
+            "audible": false,
+            "velocity": 0,
+            "midi_channel": 1
+          },
+          {
+            "zone": "right_face",
+            "type": "sprite",
+            "source": "assets/faces/sad.png",
+            "audible": true,
+            "velocity": 90,
+            "midi_channel": 0
+          }
+        ]
+      },
+      {
+        "id": "tier_1_dollar_10",
+        "row_height": 14,
+        "padding_bottom": 4,
+        "layers": [
+          {
+            "zone": "left_icon",
+            "type": "sprite",
+            "source": "assets/money/bill_green.png",
+            "audible": true,
+            "velocity": 100,
+            "midi_channel": 0
+          },
+          {
+            "zone": "center_label",
+            "type": "pixel_text",
+            "source": "$10",
+            "color_rgb": [
+              255,
+              255,
+              255
+            ],
+            "audible": false,
+            "velocity": 0,
+            "midi_channel": 1
+          },
+          {
+            "zone": "right_face",
+            "type": "sprite",
+            "source": "assets/faces/neutral.png",
+            "audible": true,
+            "velocity": 95,
+            "midi_channel": 0
+          }
+        ]
+      },
+      {
+        "id": "tier_2_dollar_1000",
+        "row_height": 14,
+        "padding_bottom": 4,
+        "layers": [
+          {
+            "zone": "left_icon",
+            "type": "sprite",
+            "source": "assets/money/cash_stack.png",
+            "audible": true,
+            "velocity": 105,
+            "midi_channel": 0
+          },
+          {
+            "zone": "center_label",
+            "type": "pixel_text",
+            "source": "$1 000",
+            "color_rgb": [
+              60,
+              220,
+              80
+            ],
+            "audible": true,
+            "velocity": 85,
+            "midi_channel": 1
+          },
+          {
+            "zone": "right_face",
+            "type": "sprite",
+            "source": "assets/faces/smile.png",
+            "audible": true,
+            "velocity": 100,
+            "midi_channel": 0
+          }
+        ]
+      },
+      {
+        "id": "tier_4_dollar_1000000",
+        "row_height": 16,
+        "padding_bottom": 4,
+        "layers": [
+          {
+            "zone": "left_icon",
+            "type": "sprite",
+            "source": "assets/money/gold_bars.png",
+            "audible": true,
+            "velocity": 120,
+            "midi_channel": 0
+          },
+          {
+            "zone": "center_label",
+            "type": "pixel_text",
+            "source": "$1 000 000",
+            "color_rgb": [
+              255,
+              215,
+              0
+            ],
+            "audible": true,
+            "velocity": 115,
+            "midi_channel": 1
+          },
+          {
+            "zone": "right_face",
+            "type": "sprite",
+            "source": "assets/faces/dollar_eyes.png",
+            "audible": true,
+            "velocity": 120,
+            "midi_channel": 0
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "end_hold_sec": 2.0,
+    "segments": [
+      {
+        "label": "Pass 1 (1x Forward)",
+        "start_sec": 0.0,
+        "end_sec": 68.0,
+        "strip_pos_start": 0.0,
+        "strip_pos_end": 1.0,
+        "easing": "linear"
+      },
+      {
+        "label": "Pass 2 (~2.4x Reverse)",
+        "start_sec": 68.0,
+        "end_sec": 96.0,
+        "strip_pos_start": 1.0,
+        "strip_pos_end": 0.0,
+        "easing": "linear"
+      },
+      {
+        "label": "Pass 3 (~4.2x Forward)",
+        "start_sec": 96.0,
+        "end_sec": 112.0,
+        "strip_pos_start": 0.0,
+        "strip_pos_end": 1.0,
+        "easing": "linear"
+      },
+      {
+        "label": "Pass 4 (~6.8x Reverse)",
+        "start_sec": 112.0,
+        "end_sec": 122.0,
+        "strip_pos_start": 1.0,
+        "strip_pos_end": 0.0,
+        "easing": "linear"
+      },
+      {
+        "label": "Pass 5 (~11x Forward)",
+        "start_sec": 122.0,
+        "end_sec": 128.0,
+        "strip_pos_start": 0.0,
+        "strip_pos_end": 1.0,
+        "easing": "linear"
+      },
+      {
+        "label": "Pass 6 (~13.5x Reverse)",
+        "start_sec": 128.0,
+        "end_sec": 133.0,
+        "strip_pos_start": 1.0,
+        "strip_pos_end": 0.0,
+        "easing": "linear"
+      },
+      {
+        "label": "Pass 7 (~17x Forward)",
+        "start_sec": 133.0,
+        "end_sec": 137.0,
+        "strip_pos_start": 0.0,
+        "strip_pos_end": 1.0,
+        "easing": "linear"
+      }
+    ]
+  },
+  "audio": {
+    "mode": "true_pixel_midi",
+    "soundfont_path": "soundfonts/grand_piano.sf2",
+    "external_midi_path": null,
+    "sample_rate": 48000,
+    "polyphony_limit": 128,
+    "min_note_duration_ms": 15.0,
+    "max_note_density_per_sec": 2400,
+    "post_fx": {
+      "enable_compressor": true,
+      "enable_limiter": true,
+      "target_lufs": -14.0
+    }
+  },
+  "renderer": {
+    "camera": {
+      "mode": "perspective_3d",
+      "fov_deg": 45.0,
+      "pitch_deg": 62.0,
+      "visible_rows_ahead": 140.0
+    },
+    "keyboard": {
+      "height_ratio": 0.09,
+      "color_match_mode": "exact_pixel_rgb",
+      "require_audible_for_highlight": true
+    },
+    "effects": {
+      "texture_filter": "nearest",
+      "fog_enabled": true,
+      "fog_start": 0.55,
+      "fog_end": 1.0,
+      "fog_color_rgb": [
+        0,
+        0,
+        0
+      ],
+      "bloom_intensity": 0.0
+    }
+  }
+}

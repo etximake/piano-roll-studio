@@ -1,0 +1,44 @@
+# ==============================================================================
+# Piano Roll Studio (Option A: Python Core) - Dependency Specification
+# Target Environment: Python 3.11+ (Windows 10/11 & Linux), GPU OpenGL 3.3+
+# ==============================================================================
+
+# --- Core Math & Image Processing ---
+numpy>=1.26.0,<3.0.0
+Pillow>=10.3.0
+
+# --- Config Validation & CLI ---
+pydantic>=2.7.0
+jsonschema>=4.22.0
+typer>=0.12.0
+rich>=13.7.0
+
+# --- MIDI Generation ---
+mido>=1.3.2
+
+# --- GPU Headless Rendering ---
+moderngl>=5.10.0
+
+# --- Optional: Local Web UI ---
+gradio>=4.36.0
+# hoặc fastapi>=0.111.0 + uvicorn>=0.30.0 nếu muốn tự build frontend
+
+# --- Testing ---
+pytest>=8.2.0
+
+# ==============================================================================
+# SYSTEM BINARIES REQUIRED (Cài đặt ngoài Python & thêm vào PATH)
+# ==============================================================================
+# 1. FFmpeg (>= 6.0):
+#    - Windows: winget install Gyan.FFmpeg (hoặc tải bản full build có hỗ trợ nvenc)
+#    - Linux:   sudo apt install ffmpeg
+#
+# 2. FluidSynth (>= 2.3):
+#    - Khuyến nghị gọi CLI `fluidsynth` qua subprocess thay vì binding C trực tiếp
+#      để tránh lỗi DLL trên Windows và dễ kiểm soát bộ nhớ khi render hàng loạt.
+#    - Windows: Tải bản release từ GitHub FluidSynth/fluidsynth -> thêm thư mục bin vào PATH
+#    - Linux:   sudo apt install fluidsynth
+#
+# 3. SoundFont (.sf2):
+#    - Cần ít nhất 1 file .sf2 chất lượng (ví dụ: Salamander Grand Piano, GeneralUser GS,
+#      hoặc FluidR3_GM.sf2) lưu trong thư mục `assets/soundfonts/`.

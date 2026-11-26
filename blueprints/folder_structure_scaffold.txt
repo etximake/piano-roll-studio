@@ -1,0 +1,50 @@
+piano_roll_studio/
+├── pyproject.toml
+├── requirements.txt
+├── README.md
+├── configs/
+│   ├── schema/
+│   │   └── project_config.schema.json
+│   └── presets/
+│       ├── money_rollercoaster.json
+│       └── vs_shorts_9x16.json
+├── assets/
+│   ├── fonts/                  # Pixel fonts (.ttf / bitmap BDF)
+│   ├── sprites/                # Thư mục icon/sprite theo từng series
+│   └── soundfonts/             # File .sf2 (Grand Piano, 8-bit, Synth, Organ)
+├── src/
+│   └── prstudio/
+│       ├── __init__.py
+│       ├── cli.py              # Entry point Typer/Click: build, preview, batch, validate
+│       ├── config/
+│       │   ├── models.py       # Pydantic v2 models tương ứng JSON Schema
+│       │   └── piano_geo.py    # Load & tính toán bảng LUT 88 phím đàn
+│       ├── strip/
+│       │   ├── builder.py      # Dựng VisualBuffer (RGBA) + AudioMask (structured array)
+│       │   ├── pixelizer.py    # Auto-resize, color quantization, alpha cleanup cho ảnh HD
+│       │   ├── text_render.py  # Render pixel font sắc nét (anti-aliasing OFF)
+│       │   └── layouts.py      # Layout engine: 3-column, 2-column VS, 1-column full-width
+│       ├── timeline/
+│       │   ├── curve.py        # Hàm ánh xạ y(t) & nghịch đảo t(y) cho mọi loại easing
+│       │   └── sampler.py      # Sinh mảng vị trí y theo từng frame video
+│       ├── audio/
+│       │   ├── rle_scanner.py  # Quét Run-Length Encoding trên 88 cột AudioMask -> NoteEvents
+│       │   ├── quantizer.py    # Ép cao độ về thang âm (Major/Minor/Pentatonic)
+│       │   ├── midi_writer.py  # Sinh file .mid chuẩn bằng Mido (high PPQ)
+│       │   ├── synth.py        # Gọi FluidSynth CLI/libfluidsynth xuất .wav offline
+│       │   └── mastering.py    # Chuỗi FFmpeg audio filter (acompressor, alimiter, loudnorm)
+│       ├── render/
+│       │   ├── gl_context.py   # Quản lý ModernGL standalone headless context
+│       │   ├── shaders/
+│       │   │   ├── fullscreen.vert.glsl
+│       │   │   ├── perspective_highway.frag.glsl
+│       │   │   └── keyboard_overlay.frag.glsl
+│       │   ├── renderer.py     # Vòng lặp render từng frame + cập nhật key_state 88 phím
+│       │   └── muxer.py        # Pipe raw RGB24 bytes trực tiếp vào FFmpeg + ghép WAV
+│       └── ui/
+│           └── app.py          # Giao diện cục bộ (Gradio / FastAPI) kéo thả config & preview
+└── tests/
+    ├── test_piano_geo.py
+    ├── test_timeline_curve.py
+    ├── test_rle_midi.py
+    └── test_av_sync.py

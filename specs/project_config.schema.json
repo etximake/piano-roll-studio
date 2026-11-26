@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.pianorollstudio/schemas/project_config.schema.json",
+  "title": "Piano Roll Studio Project Configuration",
+  "description": "Cấu hình đầu vào chuẩn cho pipeline sinh video Image-to-MIDI & 3D Perspective Piano Roll đa thể loại.",
+  "type": "object",
+  "required": [
+    "project_meta",
+    "video",
+    "strip",
+    "timeline",
+    "audio",
+    "renderer"
+  ],
+  "properties": {
+    "project_meta": {
+      "type": "object",
+      "required": [
+        "name",
+        "genre_preset"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "genre_preset": {
+          "type": "string",
+          "enum": [
+            "progression_3col",
+            "versus_2col",
+            "full_width_art",
+            "video_to_midi",
+            "custom"
+          ]
+        },
+        "author": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "default": "1.0.0"
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "output_path"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "enum": [
+            1920,
+            3840,
+            1080,
+            1280
+          ]
+        },
+        "height": {
+          "type": "integer",
+          "enum": [
+            1080,
+            2160,
+            1920,
+            720
+          ]
+        },
+        "fps": {
+          "type": "integer",
+          "enum": [
+            30,
+            60
+          ],
+          "default": 60
+        },
+        "codec": {
+          "type": "string",
+          "enum": [
+            "libx264",
+            "h264_nvenc",
+            "libx265"
+          ],
+          "default": "libx264"
+        },
+        "crf": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 28,
+          "default": 18
+        },
+        "pixel_format": {
+          "type": "string",
+          "default": "yuv420p"
+        },
+        "output_path": {
+          "type": "string"
+        }
+      }
+    },
+    "strip": {
+      "type": "object",
+      "required": [
+        "columns",
+        "row_spacing_px",
+        "items"
+      ],
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "const": 88
+        },
+        "coordinate_mode": {
+          "type": "string",
+          "enum": [
+            "key_aligned",
+            "uniform_88"
+          ],
+          "default": "key_aligned",
+          "description": "key_aligned ánh xạ cột theo tâm phím đàn thực tế; uniform_88 chia đều 88 cột."
+        },
+        "background_rgba": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "default": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "row_spacing_px": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 4
+        },
+        "lead_in_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 60
+        },
+        "lead_out_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 60
+        },
+        "layout_zones": {
+          "type": "object",
+          "description": "Định nghĩa phạm vi cột [start_col, end_col] cho từng vùng hiển thị (0..87).",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "col_start",
+              "col_end"
+            ],
+            "properties": {
+              "col_start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 87
+              },
+              "col_end": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 87
+              },
+              "align": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ],
+                "default": "center"
+              }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "layers"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "row_height": {
+                "type": "integer",
+                "minimum": 4,
+                "default": 16
+              },
+              "padding_bottom": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 4
+              },
+              "layers": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "zone",
+                    "type",
+                    "audible"
+                  ],
+                  "properties": {
+                    "zone": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "sprite",
+                        "pixel_text",
+                        "hd_image",
+                        "solid_bar"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "description": "Đường dẫn ảnh (với sprite/hd_image) hoặc chuỗi text (với pixel_text)."
+                    },
+                    "color_rgb": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "audible": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "velocity": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 127,
+                      "default": 100
+                    },
+                    "midi_channel": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 15,
+                      "default": 0
+                    },
+                    "pixelize": {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "max_colors": {
+                          "type": "integer",
+                          "minimum": 2,
+                          "maximum": 64,
+                          "default": 16
+                        },
+                        "alpha_threshold": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 255,
+                          "default": 128
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": [
+        "segments"
+      ],
+      "properties": {
+        "end_hold_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 2.0
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "start_sec",
+              "end_sec",
+              "strip_pos_start",
+              "strip_pos_end",
+              "easing"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "start_sec": {
+                "type": "number",
+                "minimum": 0.0
+              },
+              "end_sec": {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              "strip_pos_start": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Vị trí chuẩn hóa trên dải băng [0.0 = đầu dải, 1.0 = cuối dải]."
+              },
+              "strip_pos_end": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "easing": {
+                "type": "string",
+                "enum": [
+                  "linear",
+                  "ease_in_quad",
+                  "ease_out_quad",
+                  "ease_in_out",
+                  "exponential"
+                ],
+                "default": "linear"
+              }
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": [
+        "mode",
+        "sample_rate"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "true_pixel_midi",
+            "scale_quantized_midi",
+            "external_midi_sync"
+          ]
+        },
+        "soundfont_path": {
+          "type": "string"
+        },
+        "external_midi_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sample_rate": {
+          "type": "integer",
+          "enum": [
+            44100,
+            48000
+          ],
+          "default": 48000
+        },
+        "polyphony_limit": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 512,
+          "default": 128
+        },
+        "min_note_duration_ms": {
+          "type": "number",
+          "minimum": 5.0,
+          "default": 15.0
+        },
+        "max_note_density_per_sec": {
+          "type": "integer",
+          "minimum": 50,
+          "default": 2000
+        },
+        "scale_quantizer": {
+          "type": "object",
+          "properties": {
+            "root_note": {
+              "type": "string",
+              "enum": [
+                "C",
+                "C#",
+                "D",
+                "D#",
+                "E",
+                "F",
+                "F#",
+                "G",
+                "G#",
+                "A",
+                "A#",
+                "B"
+              ]
+            },
+            "scale_type": {
+              "type": "string",
+              "enum": [
+                "major",
+                "minor",
+                "pentatonic_major",
+                "pentatonic_minor",
+                "chromatic"
+              ]
+            }
+          }
+        },
+        "post_fx": {
+          "type": "object",
+          "properties": {
+            "enable_compressor": {
+              "type": "boolean",
+              "default": true
+            },
+            "enable_limiter": {
+              "type": "boolean",
+              "default": true
+            },
+            "target_lufs": {
+              "type": "number",
+              "default": -14.0
+            }
+          }
+        }
+      }
+    },
+    "renderer": {
+      "type": "object",
+      "required": [
+        "camera",
+        "keyboard",
+        "effects"
+      ],
+      "properties": {
+        "camera": {
+          "type": "object",
+          "required": [
+            "mode",
+            "fov_deg",
+            "pitch_deg",
+            "visible_rows_ahead"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "perspective_3d",
+                "orthographic_2d"
+              ]
+            },
+            "fov_deg": {
+              "type": "number",
+              "minimum": 20.0,
+              "maximum": 90.0,
+              "default": 45.0
+            },
+            "pitch_deg": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 85.0,
+              "default": 62.0
+            },
+            "visible_rows_ahead": {
+              "type": "number",
+              "minimum": 16.0,
+              "default": 140.0
+            }
+          }
+        },
+        "keyboard": {
+          "type": "object",
+          "required": [
+            "height_ratio",
+            "color_match_mode"
+          ],
+          "properties": {
+            "height_ratio": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 0.25,
+              "default": 0.09
+            },
+            "color_match_mode": {
+              "type": "string",
+              "enum": [
+                "exact_pixel_rgb",
+                "fixed_accent_color",
+                "rainbow_by_pitch"
+              ],
+              "default": "exact_pixel_rgb"
+            },
+            "require_audible_for_highlight": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "effects": {
+          "type": "object",
+          "properties": {
+            "texture_filter": {
+              "type": "string",
+              "enum": [
+                "nearest",
+                "linear"
+              ],
+              "default": "nearest"
+            },
+            "fog_enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "fog_start": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.55
+            },
+            "fog_end": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 1.0
+            },
+            "fog_color_rgb": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "default": [
+                0,
+                0,
+                0
+              ]
+            },
+            "bloom_intensity": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 2.0,
+              "default": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
